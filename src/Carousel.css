@@ -1,0 +1,207 @@
+/* 3D Carousel Container */
+.carousel-container {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: visible; /* allow wider wrapper to be visible */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Carousel Wrapper */
+.carousel-wrapper {
+  width: 120%; /* widen visible area */
+  height: 60vh;
+  position: relative;
+  perspective: 1200px;
+  perspective-origin: center center;
+  margin: 0 auto; /* center wrapper */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Carousel Track */
+.carousel-track {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 40%; /* keep perfectly centered */
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease-in-out;
+}
+
+/* Individual Slides */
+.carousel-slide {
+  position: absolute;
+  width: 280px; /* base size */
+  height: 210px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* 3D Positioning for 5-card layout - centered, perfectly even spacing */
+.carousel-slide[style*="--offset: -2"] {
+  transform: translate(-65%, -50%) translateX(-630px) translateZ(-200px) rotateY(60deg) scale(1.1);
+  opacity: 0.4;
+  clip-path: inset(0 0 0 50%); /* inner half only */
+}
+
+.carousel-slide[style*="--offset: -1"] {
+  transform: translate(-50%, -50%) translateX(-320px) translateZ(-100px) rotateY(30deg) scale(1.0);
+  opacity: 0.7;
+}
+
+.carousel-slide[style*="--offset: 0"] {
+  transform: translate(-50%, -50%) translateZ(0) rotateY(0deg) scale(0.9);
+  opacity: 1;
+  z-index: 10;
+}
+
+.carousel-slide[style*="--offset: 1"] {
+  transform: translate(-50%, -50%) translateX(310px) translateZ(-100px) rotateY(-30deg) scale(1.0);
+  opacity: 0.7;
+}
+
+.carousel-slide[style*="--offset: 2"] {
+  transform: translate(-50%, -50%) translateX(630px) translateZ(-200px) rotateY(-60deg) scale(1.1);
+  opacity: 0.4;
+  clip-path: inset(0 50% 0 0); /* inner half only */
+}
+
+/* Slide Content */
+.slide-content {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.carousel-slide:hover .slide-image {
+  transform: scale(1.1);
+}
+
+/* Slide Overlay */
+.slide-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  color: white;
+  padding: 0.75rem;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.carousel-slide:hover .slide-overlay {
+  transform: translateY(0);
+}
+
+.slide-overlay h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .carousel-wrapper {
+    width: 115%;
+    margin: 0 auto;
+  }
+
+  .carousel-track {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .carousel-slide {
+    width: 240px;
+    height: 180px;
+  }
+  
+  .carousel-slide[style*="--offset: -2"] {
+    transform: translate(-50%, -50%) translateX(-470px) translateZ(-160px) rotateY(60deg) scale(1.05);
+    clip-path: inset(0 0 0 50%);
+  }
+  
+  .carousel-slide[style*="--offset: -1"] {
+    transform: translate(-50%, -50%) translateX(-240px) translateZ(-80px) rotateY(30deg) scale(0.98);
+  }
+  
+  .carousel-slide[style*="--offset: 0"] {
+    transform: translate(-50%, -50%) translateZ(0) rotateY(0deg) scale(0.85);
+  }
+  
+  .carousel-slide[style*="--offset: 1"] {
+    transform: translate(-50%, -50%) translateX(230px) translateZ(-80px) rotateY(-30deg) scale(0.98);
+  }
+  
+  .carousel-slide[style*="--offset: 2"] {
+    transform: translate(-50%, -50%) translateX(470px) translateZ(-160px) rotateY(-60deg) scale(1.05);
+    clip-path: inset(0 50% 0 0);
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-wrapper {
+    width: 110%;
+    margin: 0 auto;
+  }
+
+  .carousel-track {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .carousel-slide {
+    width: 200px;
+    height: 150px;
+  }
+  
+  .carousel-slide[style*="--offset: -2"] {
+    transform: translate(-50%, -50%) translateX(-390px) translateZ(-140px) rotateY(60deg) scale(1.0);
+    clip-path: inset(0 0 0 50%);
+  }
+  
+  .carousel-slide[style*="--offset: -1"] {
+    transform: translate(-50%, -50%) translateX(-200px) translateZ(-70px) rotateY(30deg) scale(0.95);
+  }
+  
+  .carousel-slide[style*="--offset: 0"] {
+    transform: translate(-50%, -50%) translateZ(0) rotateY(0deg) scale(0.8);
+  }
+  
+  .carousel-slide[style*="--offset: 1"] {
+    transform: translate(-50%, -50%) translateX(190px) translateZ(-70px) rotateY(-30deg) scale(0.95);
+  }
+  
+  .carousel-slide[style*="--offset: 2"] {
+    transform: translate(-50%, -50%) translateX(390px) translateZ(-140px) rotateY(-60deg) scale(1.0);
+    clip-path: inset(0 50% 0 0);
+  }
+}
